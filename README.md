@@ -30,24 +30,25 @@ const navigate = (href: string) => {
   scrollToSection(href);
   setMenuOpen(false);
 };
-
-<nav
-  className={`header__mobile-menu ${menuOpen ? "is-open" : ""}`}
-  aria-label="모바일 메뉴"
-  aria-hidden={!menuOpen}
->
-  {NAV_ITEMS.map(({ label, href }) => (
-    <button
-      key={href}
-      type="button"
-      className={`header__mobile-link ${isActive(href) ? "header__mobile-link--active" : ""}`}
-      onClick={() => navigate(href)}
-      aria-current={isActive(href) ? "true" : undefined}
-    >
-      {label}
-    </button>
-  ))}
-</nav>;
+-(
+  <nav
+    className={`header__mobile-menu ${menuOpen ? "is-open" : ""}`}
+    aria-label="모바일 메뉴"
+    aria-hidden={!menuOpen}
+  >
+    {NAV_ITEMS.map(({ label, href }) => (
+      <button
+        key={href}
+        type="button"
+        className={`header__mobile-link ${isActive(href) ? "header__mobile-link--active" : ""}`}
+        onClick={() => navigate(href)}
+        aria-current={isActive(href) ? "true" : undefined}
+      >
+        {label}
+      </button>
+    ))}
+  </nav>
+);
 ```
 
 ### 프로젝트 모달과 인터뷰 Q&A 아코디언

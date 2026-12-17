@@ -53,10 +53,23 @@ export async function fetchExperiences(): Promise<ExperienceItem[]> {
 
   if (error) throw error;
 
-  return ((data ?? []) as ExperienceItem[]).map((item) => ({
-    ...item,
-    projects: [...(item.projects ?? [])].sort((a, b) => a.sort - b.sort),
-  }));
+  return ((data ?? []) as ExperienceItem[])
+    .map((item) => ({
+      ...item,
+      projects: [...(item.projects ?? [])]
+        .filter((project) => project.view === true)
+        .sort((a, b) => a.sort - b.sort),
+    }))
+    .filter((item) => (item.projects?.length ?? 0) > 0)
+    .sort(compareRecent);
+}
+
+function compareRecent(a: ExperienceItem, b: ExperienceItem) {
+  const endRank = (end: string | null | undefined) =>
+    end ? new Date(end).getTime() : Number.POSITIVE_INFINITY;
+  const endDiff = endRank(b.endDt) - endRank(a.endDt);
+  if (endDiff !== 0) return endDiff;
+  return new Date(b.startDt).getTime() - new Date(a.startDt).getTime();
 }
 
 function normalizeIsPrats(value: unknown): ProjectPratItem[] {
@@ -80,8 +93,21 @@ export async function fetchIndividualProjects(): Promise<IndividualProject[]> {
     .select("*");
 
   if (error) throw error;
-  return ((data ?? []) as IndividualProject[]).map((item) => ({
-    ...item,
-    isPrats: normalizeIsPrats(item.isPrats),
-  }));
+  return ((data ?? []) as IndividualProject[])
+    .map((item) => ({
+      ...item,
+      isPrats: normalizeIsPrats(item.isPrats),
+    }))
+    .sort((a, b) => {
+      const rankDiff = projectRank(a) - projectRank(b);
+      if (rankDiff !== 0) return rankDiff;
+      return (b.startDt || "").localeCompare(a.startDt || "");
+    });
+}
+
+function projectRank(project: IndividualProject) {
+  const text =
+    `${project.title} ${project.linkName} ${project.introduce}`.toLowerCase();
+  if (text.includes("포트폴리오") || text.includes("portfolio")) return 1;
+  return 0;
 }

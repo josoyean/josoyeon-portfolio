@@ -58,6 +58,7 @@ export interface Database {
           name: string;
           info: string;
           contribution: string[] | null;
+          view: boolean | null;
           cases:
             | {
                 title: string;
@@ -88,6 +89,7 @@ export interface Database {
           infor: string | null;
           isPrats:
             | {
+                view: boolean;
                 title: string;
                 problem: string;
                 solution: string;

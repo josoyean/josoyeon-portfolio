@@ -5,8 +5,8 @@ import { asset } from "../../lib/utils";
 const RESUME_PDF = asset(encodeURI("/조소연_경력기술서.pdf"));
 
 const PROFILE_DETAILS = [
-  { icon: Calendar, label: "1996.10.16" },
-  { icon: MapPin, label: "서울특별시 광진구" },
+  // { icon: Calendar, label: "1996.10.16" },
+  // { icon: MapPin, label: "서울특별시 광진구" },
   { icon: GraduationCap, label: "한국산업기술대학교 게임공학과" },
 ] as const;
 
@@ -25,16 +25,12 @@ export function AboutSection() {
         />
         <div className="hero__intro">
           <p>
-            React와 JavaScript/TypeScript를 활용해 웹 서비스의 프론트엔드를
-            개발해 온 개발자입니다.
+            건설업·서비스업 관리자가 쓰는 근태·결제 페이지의 프론트엔드를 혼자
+            맡아 왔습니다.
           </p>
           <p>
-            결제 모듈 연동, 엑셀 내보내기와 인쇄 기능, 지도·주소 검색 API, SSE
-            기반 실시간 메시징 등 실제 서비스의 주요 기능을 구현해 왔습니다.
-          </p>
-          <p>
-            공통 컴포넌트 설계와 서버 상태 관리를 통해 유지보수성을 높이고,
-            사용자의 업무 흐름을 고려한 인터페이스를 만드는 데 집중합니다.
+            카드·가상계좌 결제, 엑셀 서식 다운로드, A4 인쇄, 주소·지도 검색, SSE
+            실시간 메시지를 그 서비스에 붙여 왔습니다.
           </p>
         </div>
         <div className="hero__links">

@@ -6,10 +6,10 @@ import { asset, scrollToSection } from "../../lib/utils";
 
 const NAV_ITEMS = [
   { label: "About", href: "#about" },
-  { label: "Interviews", href: "#interviews" },
-  { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Interviews", href: "#interviews" },
 ] as const;
 
 const SECTION_IDS = NAV_ITEMS.map(({ href }) => href);

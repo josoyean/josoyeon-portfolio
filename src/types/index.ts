@@ -34,6 +34,7 @@ export interface ProjectSeqItem {
   cases?: ProjectProblemItem[] | null;
   skills_img: string[];
   pageLink: string;
+  view?: boolean;
 }
 
 export interface ExperienceItem {
@@ -49,6 +50,7 @@ export interface ExperienceItem {
 
 export interface ProjectPratItem {
   title: string;
+  view: boolean;
   problem: string;
   solution: string;
   result: string;

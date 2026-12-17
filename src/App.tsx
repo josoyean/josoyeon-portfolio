@@ -15,9 +15,9 @@ function App() {
       <Header />
       <main>
         <AboutSection />
-        <SkillsSection />
         <ExperienceSection />
         <ProjectsSection />
+        <SkillsSection />
         <InterviewSection />
       </main>
       <Footer />
