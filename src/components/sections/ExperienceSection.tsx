@@ -4,6 +4,7 @@ import { ExternalLink } from "lucide-react";
 import { fetchExperiences, queryKeys } from "../../lib/queries";
 import {
   diffMonths,
+  formatCareerRange,
   formatDuration,
   formatPeriod,
   getDurationLabel,
@@ -58,6 +59,9 @@ export function ExperienceSection() {
                 <h3 className="experience-company__name">{company.company}</h3>
                 <span className="experience-company__duration">
                   {getDurationLabel(company.startDt, company.endDt)}
+                </span>
+                <span className="experience-company__duration">
+                  {formatCareerRange([company])}
                 </span>
               </div>
               <p className="experience-company__role">{company.job}</p>

@@ -53,3 +53,25 @@ export function getDurationLabel(
 ): string {
   return formatDuration(diffMonths(startDt, endDt));
 }
+
+export function formatCareerRange(
+  items: { startDt: string; endDt: string | null | undefined }[]
+): string {
+  const format = (date: Date) =>
+    `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}`;
+
+  const starts = items
+    .map((item) => parseDate(item.startDt))
+    .filter((date): date is Date => date !== null);
+  if (!starts.length) return "";
+
+  const earliest = starts.reduce((min, date) => (date < min ? date : min));
+  const openEnded = items.some((item) => !parseDate(item.endDt));
+  if (openEnded) return `${format(earliest)} ~ 근무중`;
+
+  const ends = items
+    .map((item) => parseDate(item.endDt))
+    .filter((date): date is Date => date !== null);
+  const latest = ends.reduce((max, date) => (date > max ? date : max));
+  return `${format(earliest)} ~ ${format(latest)}`;
+}
